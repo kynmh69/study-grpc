@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package greeting;
+
+option go_package = "./pb";
+
+// 挨拶サービスの定義
+service GreetingService {
+  // 単一リクエスト・レスポンス
+  rpc SayHello(HelloRequest) returns (HelloResponse) {}
+  
+  // サーバーストリーミング
+  rpc ListGreetings(ListRequest) returns (stream HelloResponse) {}
+  
+  // クライアントストリーミング
+  rpc CollectGreetings(stream HelloRequest) returns (SummaryResponse) {}
+  
+  // 双方向ストリーミング
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage) {}
+}
+
+// リクエストメッセージ
+message HelloRequest {
+  string name = 1;
+  string language = 2;
+}
+
+// レスポンスメッセージ
+message HelloResponse {
+  string message = 1;
+  int64 timestamp = 2;
+}
+
+// リスト取得用リクエスト
+message ListRequest {
+  int32 count = 1;
+}
+
+// サマリーレスポンス
+message SummaryResponse {
+  int32 received_count = 1;
+  repeated string names = 2;
+}
+
+// チャットメッセージ
+message ChatMessage {
+  string user = 1;
+  string message = 2;
+  int64 timestamp = 3;
+}
